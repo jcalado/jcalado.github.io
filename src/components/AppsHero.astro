@@ -1,0 +1,180 @@
+---
+interface App {
+  name: string
+  mode: string
+  icon: string
+  blurb: string
+  platforms: string
+  url: string
+  signal: string
+}
+
+const apps: App[] = [
+  {
+    name: 'VoxDMR',
+    mode: 'DMR',
+    icon: '/apps/voxdmr.webp',
+    blurb: 'Talk on BrandMeister, TGIF and other DMR networks with no hotspot in between.',
+    platforms: 'Android · Windows · macOS · Linux',
+    url: 'https://www.voxdmr.com',
+    signal: '#ff4d2e',
+  },
+  {
+    name: 'VoxLink',
+    mode: 'SvxLink',
+    icon: '/apps/voxlink.webp',
+    blurb: 'Push-to-talk on SvxLink reflectors worldwide. No account needed.',
+    platforms: 'Android',
+    url: 'https://voxlink.jcalado.com',
+    signal: '#ff6a3d',
+  },
+  {
+    name: 'VoxDSTAR',
+    mode: 'D-STAR',
+    icon: '/apps/voxdstar.svg',
+    blurb: 'Link to REF, XLX and DCS reflectors from a PTT radio or a phone. No dongle.',
+    platforms: 'Android',
+    url: 'https://voxdstar.jcalado.com',
+    signal: '#ffb547',
+  },
+  {
+    name: 'voxTetra',
+    mode: 'TETRA',
+    icon: '/apps/voxtetra.webp',
+    blurb: 'Join talkgroups, see who is talking, and transmit on a hardware PTT key.',
+    platforms: 'Android · PoC',
+    url: 'https://voxtetra.jcalado.com',
+    signal: '#2fb4ff',
+  },
+]
+
+const host = (url: string) => new URL(url).host.replace(/^www\./, '')
+---
+
+<section class="apps-hero not-prose font-mono mt-6 mb-10" aria-labelledby="apps-hero-title">
+  <div class="flex items-baseline gap-3 text-xs sm:text-sm">
+    <span class="text-accent font-semibold tracking-widest">[ON AIR]</span>
+    <span
+      class="flex-1 border-b border-dotted border-foreground/30 -translate-y-[3px]"
+      aria-hidden="true"></span>
+    <span class="text-foreground/45 uppercase tracking-widest">free &amp; open</span>
+  </div>
+  <div class="mt-1 h-1 border-y border-accent" aria-hidden="true"></div>
+
+  <h2
+    id="apps-hero-title"
+    class="mt-6 text-2xl sm:text-4xl font-bold leading-tight text-heading1 text-balance">
+    Four free apps for getting on the air.
+  </h2>
+  <p class="mt-3 max-w-2xl text-sm sm:text-base text-foreground/70">
+    DMR, SvxLink, D-STAR and TETRA, from a phone, a computer or an Android PTT radio. No hotspot or
+    dongle needed. I build them, and this blog is where I write about them.
+  </p>
+
+  <ul class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+    {
+      apps.map((app, i) => (
+        <li>
+          <a
+            href={app.url}
+            target="_blank"
+            rel="noopener"
+            class="app-card group flex h-full flex-col border border-foreground/25 bg-foreground/[0.03] p-4"
+            style={`--signal: ${app.signal}`}>
+            <div class="flex items-center justify-between text-[11px] tracking-widest text-foreground/50">
+              <span>CH {String(i + 1).padStart(2, '0')}</span>
+              <span class="mode inline-flex items-center gap-1.5">
+                <span class="signal-dot" aria-hidden="true" />
+                {app.mode}
+              </span>
+            </div>
+
+            <div class="mt-4 flex items-center gap-3">
+              <img
+                src={app.icon}
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+                decoding="async"
+                class="app-icon size-14 shrink-0 rounded-[22%]"
+              />
+              <span class="text-lg font-bold text-foreground">{app.name}</span>
+            </div>
+
+            <p class="mt-3 flex-1 text-xs sm:text-[13px] leading-relaxed text-foreground/70">
+              {app.blurb}
+            </p>
+
+            <div class="mt-4 border-t border-dotted border-foreground/25 pt-3 text-[11px] leading-snug">
+              <div class="text-foreground/50">{app.platforms}</div>
+              <div class="mt-1 text-accent">
+                <span class="group-hover:underline">{host(app.url)}</span>
+                <span class="arrow inline-block" aria-hidden="true">
+                  &rarr;
+                </span>
+              </div>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .app-card {
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      transform 160ms ease;
+  }
+  .app-card:hover,
+  .app-card:focus-visible {
+    border-color: var(--signal);
+    background-color: color-mix(in srgb, var(--signal) 6%, transparent);
+    transform: translateY(-2px);
+  }
+  .app-card:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .signal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--signal);
+  }
+  .app-card:hover .signal-dot {
+    animation: blink 1s steps(2, start) infinite;
+  }
+  .app-icon {
+    box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .arrow {
+    transition: transform 160ms ease;
+  }
+  .app-card:hover .arrow {
+    transform: translateX(3px);
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-card,
+    .arrow {
+      transition: none;
+    }
+    .app-card:hover {
+      transform: none;
+    }
+    .app-card:hover .arrow {
+      transform: none;
+    }
+    .app-card:hover .signal-dot {
+      animation: none;
+    }
+  }
+</style>
