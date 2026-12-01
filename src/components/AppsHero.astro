@@ -1,4 +1,6 @@
 ---
+import SocialChannels from '~/components/SocialChannels.astro'
+
 interface App {
   name: string
   mode: string
@@ -120,6 +122,10 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, '')
       ))
     }
   </ul>
+
+  <div class="mt-8">
+    <SocialChannels />
+  </div>
 </section>
 
 <style>

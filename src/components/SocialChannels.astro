@@ -1,0 +1,136 @@
+---
+import IconYoutube from '~/icons/youtube.svg'
+import IconInstagram from '~/icons/instagram.svg'
+import IconTiktok from '~/icons/tiktok.svg'
+
+const handle = 'CT7BLE'
+
+const channels = [
+  {
+    name: 'YouTube',
+    verb: 'Watch',
+    Icon: IconYoutube,
+    url: `https://www.youtube.com/@${handle}`,
+    signal: '#ff0033',
+    ink: '#fff',
+  },
+  {
+    name: 'Instagram',
+    verb: 'Follow',
+    Icon: IconInstagram,
+    url: `https://www.instagram.com/${handle.toLowerCase()}`,
+    signal: '#e1306c',
+    ink: '#fff',
+  },
+  {
+    name: 'TikTok',
+    verb: 'Follow',
+    Icon: IconTiktok,
+    url: `https://www.tiktok.com/@${handle.toLowerCase()}`,
+    signal: '#25f4ee',
+    ink: '#000',
+  },
+]
+---
+
+<div class="social-channels not-prose font-mono" aria-labelledby="social-channels-title">
+  <div class="flex items-baseline gap-3 text-xs sm:text-sm">
+    <span id="social-channels-title" class="text-accent font-semibold tracking-widest">
+      [73 DE {handle}]
+    </span>
+    <span
+      class="flex-1 border-b border-dotted border-foreground/30 -translate-y-[3px]"
+      aria-hidden="true"></span>
+    <span class="text-foreground/45 uppercase tracking-widest">also on</span>
+  </div>
+
+  <ul class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+    {
+      channels.map(({ name, verb, Icon, url, signal, ink }) => (
+        <li>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener me"
+            class="channel group flex items-center gap-3 border border-foreground/25 bg-foreground/[0.03] p-3"
+            style={`--signal: ${signal}; --ink: ${ink}`}
+            aria-label={`${verb} ${handle} on ${name}`}>
+            <span class="channel-icon grid size-10 shrink-0 place-items-center" aria-hidden="true">
+              <Icon class="size-5" />
+            </span>
+            <span class="min-w-0 flex-1 leading-tight">
+              <span class="block text-sm font-bold text-foreground">{name}</span>
+              <span class="block truncate text-[11px] tracking-widest text-foreground/50">
+                @{handle}
+              </span>
+            </span>
+            <span class="channel-cta text-[11px] uppercase tracking-widest" aria-hidden="true">
+              {verb} <span class="arrow inline-block">&rarr;</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .channel {
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      transform 160ms ease;
+  }
+  .channel-icon {
+    color: color-mix(in srgb, var(--signal) 75%, var(--color-foreground));
+    border: 1px solid color-mix(in srgb, var(--signal) 55%, transparent);
+    background: color-mix(in srgb, var(--signal) 10%, transparent);
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+  .channel-cta {
+    color: color-mix(in srgb, currentColor 50%, transparent);
+    transition: color 160ms ease;
+  }
+  .arrow {
+    transition: transform 160ms ease;
+  }
+  .channel:hover,
+  .channel:focus-visible {
+    border-color: var(--signal);
+    background-color: color-mix(in srgb, var(--signal) 6%, transparent);
+    transform: translateY(-2px);
+  }
+  .channel:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  .channel:hover .channel-icon,
+  .channel:focus-visible .channel-icon {
+    color: var(--ink);
+    background: var(--signal);
+  }
+  .channel:hover .channel-cta,
+  .channel:focus-visible .channel-cta {
+    color: var(--color-accent);
+  }
+  .channel:hover .arrow,
+  .channel:focus-visible .arrow {
+    transform: translateX(3px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .channel,
+    .channel-icon,
+    .channel-cta,
+    .arrow {
+      transition: none;
+    }
+    .channel:hover,
+    .channel:focus-visible,
+    .channel:hover .arrow,
+    .channel:focus-visible .arrow {
+      transform: none;
+    }
+  }
+</style>
